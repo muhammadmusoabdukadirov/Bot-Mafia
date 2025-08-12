@@ -33,7 +33,7 @@ class GameState:
 game = GameState()
 
 MIN_PLAYERS = 3
-COUNTDOWN_SECONDS = 7 * 60
+COUNTDOWN_SECONDS = 5 * 60
 REVEAL_SECONDS = 5
 NAME_SUFFIX = "ms"
 
@@ -42,8 +42,8 @@ WELCOME_MSG = (
     f"O'yin qoidalari:\n"
     f"- Kamida {MIN_PLAYERS} ta ishtirokchi kerak\n"
     f"- Har bir ism '{NAME_SUFFIX}' bilan tugashi kerak\n"
-    f"- Tasodifiy josus tanlanadi\n"
-    f"- 7 daqiqa ichida josusni toping!\n\n"
+    f"- Tasodifiy JOKKER tanlanadi\n"
+    f"- 7 daqiqa ichida JOKKERni toping!\n\n"
     f"Iltimos, ishtirokchilar sonini kiriting:"
 )
 
@@ -104,7 +104,7 @@ async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             game.game_active = True
             await update.message.reply_text(
                 f"🎉 Barcha ishtirokchilar ro‘yxatdan o‘tdi!\n"
-                f"🔎 {game.player_count} o'yinchi orasidan 1 tasi josus!\n\n"
+                f"🔎 {game.player_count} o'yinchi orasidan 1 tasi JOKKER!\n\n"
                 f"Har bir o'yinchi identifikatsiyasini olishga tayyor bo'ling."
             )
             await reveal_next_identity(update, context)
@@ -126,7 +126,7 @@ async def handle_reveal(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.answer()
     player = game.players[game.current_turn]
     if game.is_spy(game.current_turn):
-        text = f"🎭 Siz *JOSUS* bo‘ldingiz, {player}!\nHech kimga aytmang!"
+        text = f"🎭 Siz *JOKKER* bo‘ldingiz, {player}!\nHech kimga aytmang!"
     else:
         text = f"👤 Siz oddiy o‘yinchisiz, {player}."
     await query.edit_message_text(text, parse_mode="Markdown")
@@ -144,9 +144,9 @@ async def start_countdown(update: Update, context: ContextTypes.DEFAULT_TYPE):
     chat_id = update.effective_chat.id
     text = (
         "⏳ *7 daqiqa hisob boshlanmoqda!*\n\n"
-        "🔎 Josus kimligini topishga harakat qiling.\n"
+        "🔎 JOKKER kimligini topishga harakat qiling.\n"
         "Savollar bering, sinovlardan o‘ting!\n\n"
-        f"🕵️ Josus: {game.players[game.spy_index]}"
+        f"🕵️ JOKKER: {game.players[game.spy_index]}"
     )
     keyboard = [[InlineKeyboardButton("🔄 Qayta boshlash", callback_data="restart")]]
     msg = await context.bot.send_message(chat_id, text, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode="Markdown")
@@ -174,8 +174,9 @@ async def run_countdown(update: Update, context: ContextTypes.DEFAULT_TYPE, dura
                     message_id=game.countdown_message_id,
                     text=(
                         f"⏳ *Vaqt qoldi: {display}*\n\n"
-                        "🔎 Josus kimligini topishga harakat qiling.\n"
-                        "Savollar bering, bir-biringizni sinab ko‘ring!"
+                        "🔎 JOKKER kimligini topishga harakat qiling.\n"
+                        "Savollar bering, bir-biringizni sinab ko‘ring!\n\n"
+                        "Agar topa Olamasanggiz JOKKERu har biringgizni boshinggizga chirtib o‘yinni tugatadi 😂"
                     ),
                     reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🔄 Qayta boshlash", callback_data="restart")]]),
                     parse_mode="Markdown",
@@ -187,14 +188,14 @@ async def run_countdown(update: Update, context: ContextTypes.DEFAULT_TYPE, dura
     except asyncio.CancelledError:
         pass
 
-    # Sanoq tugadi, josus kimligini e’lon qilamiz
+    # Sanoq tugadi, JOKKER kimligini e’lon qilamiz
     try:
         await context.bot.edit_message_text(
             chat_id=chat_id,
             message_id=game.countdown_message_id,
             text=(
                 f"⏰ *Vaqt tugadi!*\n\n"
-                f"🕵️ Josus: {game.players[game.spy_index]} edi!\n\n"
+                f"🕵️ JOKKER: {game.players[game.spy_index]} edi!\n\n"
                 "Yangi o‘yin uchun /start buyrug‘ini bering yoki pastdagi tugmani bosing:"
             ),
             reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🔄 Yangi o‘yin", callback_data="restart")]]),
