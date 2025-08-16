@@ -33,7 +33,7 @@ class GameState:
 game = GameState()
 
 MIN_PLAYERS = 3
-COUNTDOWN_SECONDS = 5 * 60
+COUNTDOWN_SECONDS = 3 * 60
 REVEAL_SECONDS = 5
 NAME_SUFFIX = "ms"
 
